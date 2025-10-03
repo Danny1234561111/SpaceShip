@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cjiy5xamg8xjf"]
+
+[ext_resource type="Texture2D" uid="uid://c767d34tmfnve" path="res://assets/ship1.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://baky5kpli67bw" path="res://scripts/controlled.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://djc0en806ypun" path="res://assets/fire.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://cap1mshmuuck3" path="res://assets/shield.png" id="2_g2els"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
+radius = 32.0
+
+[node name="Player" type="Node2D"]
+script = ExtResource("1_qhqgy")
+
+[node name="PositionLabel" type="Label" parent="."]
+visible = false
+offset_left = -63.999992
+offset_top = -54.999996
+offset_right = 64.00001
+offset_bottom = -31.999996
+text = "Pavel"
+horizontal_alignment = 1
+
+[node name="ShipArea" type="Area2D" parent="."]
+
+[node name="Fire" type="Sprite2D" parent="ShipArea"]
+position = Vector2(0, -7.6293945e-06)
+scale = Vector2(0.01928711, 0.014612264)
+texture = ExtResource("2_dqkch")
+
+[node name="ShipSprite" type="Sprite2D" parent="ShipArea"]
+texture = ExtResource("1_3vyb7")
+
+[node name="ShieldSprite" type="Sprite2D" parent="ShipArea/ShipSprite"]
+position = Vector2(-0.31249905, 2.0000007)
+scale = Vector2(1.1173077, 1.125)
+texture = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipArea"]
+shape = SubResource("CircleShape2D_qhqgy")
